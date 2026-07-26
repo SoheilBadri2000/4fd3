@@ -1,11 +1,17 @@
-version: "3.8"
-
 services:
 
   mongodb:
     image: mongo:7
     volumes:
       - mongo_data:/data/db
+    restart: unless-stopped
+
+  local-model:
+    build: .
+    volumes:
+      - model_cache:/root/.cache/huggingface
+    ports:
+      - "8000:8000"
     restart: unless-stopped
 
   server:
@@ -15,11 +21,13 @@ services:
       # Override the localhost values from .env with Docker service names
       MONGODB_URI: mongodb://mongodb:27017/medical-assistant
       FRONTEND_URL: http://localhost:3000
+      LOCAL_MODEL_URL: http://local-model:8000
       PORT: "3001"
     ports:
       - "3001:3001"
     depends_on:
       - mongodb
+      - local-model
     restart: unless-stopped
 
   web:
@@ -34,3 +42,4 @@ services:
 
 volumes:
   mongo_data:
+  model_cache:

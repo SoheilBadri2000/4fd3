@@ -1,17 +1,37 @@
 import express from "express";
-import Groq from "groq-sdk";
 import { authenticateToken } from "../middleware/auth.js";
 import SymptomCheck from "../models/SymptomCheck.js";
 
 const router = express.Router();
 
-let _groq = null;
-function getGroq() {
-  if (!process.env.GROQ_API_KEY) {
-    throw new Error("GROQ_API_KEY is not set in server/.env");
+const LOCAL_MODEL_URL = process.env.LOCAL_MODEL_URL || "http://localhost:8000";
+
+async function callLocalModel(prompt, { maxTokens = 200, temperature = 0.3 } = {}) {
+  const res = await fetch(`${LOCAL_MODEL_URL}/generate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ prompt, max_tokens: maxTokens, temperature }),
+  });
+  if (!res.ok) {
+    throw new Error(`Local model request failed with status ${res.status}`);
   }
-  if (!_groq) _groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-  return _groq;
+  const data = await res.json();
+  return data.response;
+}
+
+function buildChatPrompt(turns) {
+  const body = turns
+    .map((turn) => `<|im_start|>${turn.role}\n${turn.content}<|im_end|>`)
+    .join("\n");
+  return `${body}\n<|im_start|>assistant\n`;
+}
+
+function extractJson(text) {
+  const match = text.match(/\{[\s\S]*\}/);
+  if (!match) {
+    throw new Error("Local model did not return valid JSON");
+  }
+  return JSON.parse(match[0]);
 }
 
 const SYSTEM_PROMPT = `You are a medical information assistant. When given symptoms, respond ONLY with a valid JSON object (no markdown, no text outside the JSON) with exactly these fields:
@@ -30,18 +50,12 @@ router.post("/generate", authenticateToken, async (req, res) => {
   }
 
   try {
-    const completion = await getGroq().chat.completions.create({
-      model: "llama-3.1-8b-instant",
-      messages: [
-        { role: "system", content: SYSTEM_PROMPT },
-        { role: "user", content: `My symptoms: ${symptoms}` },
-      ],
-      response_format: { type: "json_object" },
-      temperature: 0.3,
-      max_tokens: 600,
-    });
-
-    const parsed = JSON.parse(completion.choices[0].message.content);
+    const prompt = buildChatPrompt([
+      { role: "system", content: SYSTEM_PROMPT },
+      { role: "user", content: `My symptoms: ${symptoms}` },
+    ]);
+    const raw = await callLocalModel(prompt, { maxTokens: 600, temperature: 0.3 });
+    const parsed = extractJson(raw);
 
     const check = await SymptomCheck.create({
       userId: req.user.userId,
@@ -102,13 +116,9 @@ router.post("/followup", authenticateToken, async (req, res) => {
   ];
 
   try {
-    const completion = await getGroq().chat.completions.create({
-      model: "llama-3.1-8b-instant",
-      messages: context,
-      temperature: 0.4,
-      max_tokens: 300,
-    });
-    res.json({ answer: completion.choices[0].message.content });
+    const prompt = buildChatPrompt(context);
+    const answer = await callLocalModel(prompt, { maxTokens: 300, temperature: 0.4 });
+    res.json({ answer: answer.trim() });
   } catch (err) {
     console.error("Follow-up error:", err);
     res.status(500).json({ error: "Could not generate follow-up" });

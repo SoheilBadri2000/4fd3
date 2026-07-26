@@ -22,11 +22,13 @@ llm = Llama(
 def generate():
     data = request.get_json()
     prompt = data.get("prompt", "")
+    max_tokens = data.get("max_tokens", 200)
+    temperature = data.get("temperature", 0.3)
 
     output = llm(
         prompt,
-        max_tokens=200,
-        temperature=0.3
+        max_tokens=max_tokens,
+        temperature=temperature
     )
 
     return jsonify({
