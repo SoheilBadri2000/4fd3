@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { deleteEntry } from "../actions";
+import { printSymptomSummary } from "../printSummary";
 
 const URGENCY_COLOR = {
   low: "#16a34a",
@@ -26,6 +27,14 @@ export default function HistoryList({ initialHistory }) {
       setHistory((prev) => prev.filter((e) => e._id !== id));
     }
     setDeleting(null);
+  }
+
+  function handlePrintSummary(entry) {
+    printSymptomSummary({
+      symptoms: entry.symptoms,
+      date: entry.createdAt,
+      ...entry.response,
+    });
   }
 
   if (history.length === 0) {
@@ -71,6 +80,14 @@ export default function HistoryList({ initialHistory }) {
                       entry.response.urgency}
                   </span>
                 )}
+                <button
+                  className="btn-delete"
+                  onClick={() => handlePrintSummary(entry)}
+                  title="Print a summary for your doctor"
+                  style={{ color: "inherit", background: "none", border: "1.5px solid var(--border)" }}
+                >
+                  🖨
+                </button>
                 <button
                   className="btn-delete"
                   onClick={() => handleDelete(entry._id)}

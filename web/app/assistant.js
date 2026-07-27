@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { generate, followUp } from "./actions";
+import { printSymptomSummary } from "./printSummary";
 
 const CHIPS = [
   "Headache", "Fever", "Sore throat", "Cough",
@@ -73,6 +74,10 @@ export default function Assistant() {
     setSymptoms(current ? `${current}, ${label.toLowerCase()}` : label);
   }
 
+  function handlePrintSummary() {
+    printSymptomSummary({ symptoms, ...result });
+  }
+
   function reset() {
     setResult(null);
     setSymptoms("");
@@ -142,9 +147,14 @@ export default function Assistant() {
                   </span>
                 )}
               </div>
-              <button className="btn btn-ghost btn-sm" onClick={reset}>
-                Clear
-              </button>
+              <div style={{ display: "flex", gap: "8px" }}>
+                <button className="btn btn-ghost btn-sm" onClick={handlePrintSummary}>
+                  🖨 Print Summary
+                </button>
+                <button className="btn btn-ghost btn-sm" onClick={reset}>
+                  Clear
+                </button>
+              </div>
             </div>
 
             <div className="result-section">
