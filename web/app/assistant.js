@@ -17,14 +17,14 @@ const URGENCY = {
 };
 
 export default function Assistant() {
-  const [symptoms, setSymptoms]     = useState("");
-  const [result, setResult]         = useState(null);
-  const [error, setError]           = useState("");
-  const [loading, setLoading]       = useState(false);
+  const [symptoms, setSymptoms] = useState("");
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const [chatMessages, setChatMessages] = useState([]);
-  const [chatInput, setChatInput]       = useState("");
-  const [chatLoading, setChatLoading]   = useState(false);
+  const [chatInput, setChatInput] = useState("");
+  const [chatLoading, setChatLoading] = useState(false);
 
   const chatEndRef = useRef(null);
 
@@ -175,7 +175,6 @@ export default function Assistant() {
             </div>
           </div>
 
-          {/* ── Follow-up Chat ── */}
           <div className="chat-section">
             <div className="chat-header">
               <span className="chat-header-icon">💬</span>

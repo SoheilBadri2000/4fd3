@@ -3,9 +3,9 @@ import { cookies } from "next/headers";
 
 const TEAM = [
   { name: "Masoumeh Mirzaeepour Gelvarzkhah", initials: "MM" },
-  { name: "Soheil Badri",                     initials: "SB" },
-  { name: "Kamal Mohamud",                    initials: "KM" },
-  { name: "Mohammad Alhawamdeh",              initials: "MA" },
+  { name: "Soheil Badri", initials: "SB" },
+  { name: "Kamal Mohamud", initials: "KM" },
+  { name: "Mohammad Alhawamdeh", initials: "MA" },
 ];
 
 export default async function LandingPage() {
@@ -14,8 +14,6 @@ export default async function LandingPage() {
 
   return (
     <div className="page">
-
-      {/* ── Hero ── */}
       <div className="hero">
         <div className="hero-logo">🩺</div>
         <h1>Smart Medical Assistant</h1>
@@ -42,7 +40,6 @@ export default async function LandingPage() {
         </div>
       </div>
 
-      {/* ── Features ── */}
       <div className="features">
         <div className="feature-card">
           <div className="feature-icon">⚡</div>
@@ -68,7 +65,6 @@ export default async function LandingPage() {
         </div>
       </div>
 
-      {/* ── About the Project ── */}
       <div className="about-section">
         <h2 className="section-heading">About This Project</h2>
         <p className="about-text">
@@ -93,7 +89,6 @@ export default async function LandingPage() {
         </div>
       </div>
 
-      {/* ── Team ── */}
       <div className="team-section">
         <h2 className="section-heading">The Team</h2>
         <div className="team-grid">

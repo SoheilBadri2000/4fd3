@@ -43,7 +43,7 @@ a {
 }
 a:hover { text-decoration: underline; }
 
-/* ── Navbar ──────────────────────────────────────────────────── */
+/* Navbar */
 
 .navbar {
   height: var(--navbar-height);
@@ -108,7 +108,7 @@ a:hover { text-decoration: underline; }
   .nav-email { display: none; }
 }
 
-/* ── Page Container ──────────────────────────────────────────── */
+/* Page Container */
 
 .page {
   max-width: 660px;
@@ -116,7 +116,7 @@ a:hover { text-decoration: underline; }
   padding: 32px 20px 64px;
 }
 
-/* ── Typography ──────────────────────────────────────────────── */
+/* Typography */
 
 h1 {
   font-size: 22px;
@@ -141,7 +141,7 @@ h3 {
 
 p { color: var(--text-muted); margin-top: 6px; }
 
-/* ── Buttons ─────────────────────────────────────────────────── */
+/* Buttons */
 
 .btn {
   display: inline-flex;
@@ -194,7 +194,7 @@ p { color: var(--text-muted); margin-top: 6px; }
 
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-/* ── Forms ───────────────────────────────────────────────────── */
+/* Forms */
 
 .form-group { margin-top: 14px; }
 
@@ -252,7 +252,7 @@ textarea:focus {
 }
 .char-count { font-size: 12px; color: var(--text-light); }
 
-/* ── Symptom Chips ───────────────────────────────────────────── */
+/* Symptom Chips */
 
 .chips-label {
   font-size: 13px;
@@ -284,7 +284,7 @@ textarea:focus {
   border-color: var(--blue);
 }
 
-/* ── Messages ────────────────────────────────────────────────── */
+/* Messages */
 
 .error-msg {
   margin-top: 12px;
@@ -296,7 +296,7 @@ textarea:focus {
   font-size: 14px;
 }
 
-/* ── Disclaimer ──────────────────────────────────────────────── */
+/* Disclaimer */
 
 .disclaimer-box {
   display: flex;
@@ -320,7 +320,7 @@ textarea:focus {
   line-height: 1.5;
 }
 
-/* ── Spinner / Loading ───────────────────────────────────────── */
+/* Spinner / Loading */
 
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -358,7 +358,7 @@ textarea:focus {
   animation: spin .7s linear infinite;
 }
 
-/* ── Delete Button ───────────────────────────────────────────── */
+/* Delete Button */
 
 .btn-delete {
   display: inline-flex;
@@ -382,7 +382,7 @@ textarea:focus {
 }
 .btn-delete:disabled { opacity: .5; cursor: not-allowed; }
 
-/* ── Follow-up Chat ──────────────────────────────────────────── */
+/* Follow-up Chat */
 
 .chat-section {
   margin-top: 16px;
@@ -463,7 +463,7 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(30,111,186,.12);
 }
 
-/* ── Urgency Badge ───────────────────────────────────────────── */
+/* Urgency Badge */
 
 .urgency-badge {
   display: inline-flex;
@@ -477,7 +477,7 @@ textarea:focus {
   letter-spacing: 0.4px;
 }
 
-/* ── Result Card ─────────────────────────────────────────────── */
+/* Result Card */
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(8px); }
@@ -535,7 +535,7 @@ textarea:focus {
   margin-top: 1px;
 }
 
-/* ── Top Bar (dashboard/history) ─────────────────────────────── */
+/* Top Bar (dashboard/history) */
 
 .top-bar {
   display: flex;
@@ -561,7 +561,7 @@ textarea:focus {
   white-space: nowrap;
 }
 
-/* ── Landing ─────────────────────────────────────────────────── */
+/* Landing */
 
 .hero {
   text-align: center;
@@ -611,7 +611,7 @@ textarea:focus {
 .feature-title { font-size: 14px; font-weight: 600; color: var(--text); }
 .feature-desc  { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
 
-/* ── Auth ────────────────────────────────────────────────────── */
+/* Auth */
 
 .auth-container {
   display: flex;
@@ -646,7 +646,7 @@ textarea:focus {
   color: var(--text-muted);
 }
 
-/* ── Landing — About & Team ──────────────────────────────────── */
+/* Landing — About & Team */
 
 .section-heading {
   font-size: 18px;
@@ -729,7 +729,7 @@ textarea:focus {
   .team-grid { grid-template-columns: 1fr; }
 }
 
-/* ── Section Label ───────────────────────────────────────────── */
+/* Section Label */
 
 .section-label {
   font-size: 14px;
@@ -738,7 +738,7 @@ textarea:focus {
   margin-bottom: 8px;
 }
 
-/* ── History ─────────────────────────────────────────────────── */
+/* History */
 
 .history-list {
   display: flex;
@@ -798,7 +798,7 @@ textarea:focus {
 
 .hd-items li::before { content: "•"; color: var(--text-light); flex-shrink: 0; }
 
-/* ── Empty State ─────────────────────────────────────────────── */
+/* Empty State */
 
 .empty-state {
   text-align: center;
@@ -809,7 +809,7 @@ textarea:focus {
 .empty-state h2 { color: var(--text-muted); font-weight: 500; }
 .empty-state p  { margin-top: 6px; }
 
-/* ── Responsive ──────────────────────────────────────────────── */
+/* Responsive */
 
 @media (max-width: 600px) {
   .features { grid-template-columns: 1fr; }
