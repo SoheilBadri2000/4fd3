@@ -77,14 +77,32 @@ instance).
 ## Project structure
 
 ```
-app.py              Flask + llama.cpp model server
-server/              Express API (auth, symptom checks)
-  routes/            /api/auth, /api/symptoms
-  models/             Mongoose schemas (User, SymptomCheck)
-  middleware/          JWT auth middleware
-web/                 Next.js frontend
-  app/                pages and server actions
-  proxy.js             route protection (redirects based on auth cookie)
+app.py                          Flask server that loads the local llama.cpp model and exposes POST /generate
+docker-compose.yml               Spins up mongodb, local-model, server, and web together
+
+server/                         API service
+  index.js                       Express app entry point: connects to MongoDB, mounts routes
+  routes/auth.js                 POST /api/auth/register, /login — issues JWT on success
+  routes/symptoms.js             POST /generate (calls the model, saves a SymptomCheck),
+                                  GET /history, DELETE /:id, POST /followup
+  models/User.js                 Mongoose schema: email + hashed password
+  models/SymptomCheck.js         Mongoose schema: symptoms text + structured model response
+  middleware/auth.js             Verifies the JWT on protected routes, attaches req.user
+
+web/                             Next.js frontend
+  app/layout.js                  Root layout: wraps every page with the Navbar
+  app/page.js                    Public landing page
+  app/actions.js                 Server actions: login/register/logout, generate, getHistory,
+                                  deleteEntry, followUp — all fetch calls to the API server
+  app/assistant.js                Client component: symptom input form, result card, follow-up chat
+  app/Navbar.js                  Top nav bar, shows login state and logout button
+  app/dashboard/page.js          Protected page hosting the Assistant component
+  app/history/page.js            Protected page that loads and renders past symptom checks
+  app/history/HistoryList.js     Client component: list of history entries with delete
+  app/login/page.js              Login form
+  app/register/page.js           Registration form
+  proxy.js                        Next.js middleware: redirects based on the auth cookie
+                                  (protects /dashboard, /history; blocks /login, /register when logged in)
 ```
 
 ## Environment variables
